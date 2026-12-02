@@ -1,7 +1,7 @@
 /**
  * Reveal link encoding (pure: no DOM, testable in Node).
  *
- * { name, budget, date, message, giver, receiver }
+ * { code, name, budget, date, message, giver, receiver }
  *   → JSON (wire format below) → UTF-8 bytes (TextEncoder, so "João" or "Inês" work)
  *   → XOR with a fixed key (only so the name can't be read at a glance;
  *     this is NOT real security: anyone who knows JavaScript can decode it)
@@ -16,8 +16,10 @@ const XOR_KEY = new TextEncoder().encode('WhoDidIGET·amigo-secreto·🎁');
 /**
  * Wire format: JSON keys inside the token. Part of the link format, kept in
  * Portuguese as originally specified — changing them breaks links already sent.
+ * "codigo" was added later; links created before it decode with an empty code.
  */
 const WIRE_KEYS = {
+  code: 'codigo',
   name: 'sorteio',
   budget: 'orcamento',
   date: 'data',
@@ -52,7 +54,7 @@ function base64UrlToBytes(text) {
 }
 
 /**
- * @typedef {{name: string, budget: string, date: string, message: string, giver: string, receiver: string}} LinkData
+ * @typedef {{code: string, name: string, budget: string, date: string, message: string, giver: string, receiver: string}} LinkData
  */
 
 /** @param {LinkData} data @returns {string} URL-safe token. */

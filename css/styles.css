@@ -492,6 +492,32 @@ select:disabled {
   color: var(--green-dark);
 }
 
+/* Short code shared by every link of one draw (shown on send and reveal screens) */
+.draw-code {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  background: var(--gold-surface);
+  border-radius: 10px;
+}
+
+.draw-code strong {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+}
+
+.draw-code-hint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.card-reveal .draw-code {
+  display: inline-block;
+  margin: 10px 0 0;
+  padding: 4px 12px;
+  font-size: 0.9rem;
+}
+
 .progress-text {
   margin: 14px 0 6px;
   font-weight: 700;

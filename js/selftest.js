@@ -35,7 +35,7 @@ export function selfTest(total = 10000) {
   }
 
   const sample = {
-    name: 'Natal 2026', budget: '20€', date: '2026-12-24',
+    code: 'K7Q3P', name: 'Natal 2026', budget: '20€', date: '2026-12-24',
     message: 'Até já! 🎄\nçãõ', giver: 'João', receiver: 'Inês Conceição',
   };
   const token = encode(sample);

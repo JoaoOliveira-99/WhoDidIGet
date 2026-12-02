@@ -23,9 +23,12 @@ describe('runDraw', () => {
       assert.equal(result.ok, true);
       assert.deepEqual(Object.keys(result.links).sort(), state.participants.map((p) => p.id).sort());
 
+      assert.match(result.drawCode, /^[A-Z2-9]{5}$/);
+
       const receivers = new Set();
       for (const p of state.participants) {
         const data = decode(result.links[p.id]);
+        assert.equal(data.code, result.drawCode, 'every link of one draw carries the same code');
         assert.equal(data.giver, p.name);
         assert.notEqual(data.receiver, p.name);
         assert.ok(names.includes(data.receiver));
@@ -43,7 +46,24 @@ describe('runDraw', () => {
 
   it('never returns the pairs in plain form', () => {
     const result = runDraw(stateWith(['A', 'B', 'C']));
-    assert.deepEqual(Object.keys(result).sort(), ['links', 'ok']);
+    assert.deepEqual(Object.keys(result).sort(), ['drawCode', 'links', 'ok']);
+  });
+
+  it('gives each new draw a different code, so mixed-up links can be spotted', () => {
+    const state = stateWith(['A', 'B', 'C', 'D']);
+    const codes = new Set(Array.from({ length: 200 }, () => runDraw(state).drawCode));
+    assert.ok(codes.size >= 195, `only ${codes.size} distinct codes in 200 draws`);
+  });
+
+  it('handles the 11-person case from real use: unique receivers, nobody draws themselves', () => {
+    const names = ['João', 'Helena', 'Sofia', 'Zeza', 'Nuno', 'Leandra', 'Zé', 'Luís', 'Filipe', 'Agostinho', 'Julia'];
+    const state = stateWith(names);
+    for (let round = 0; round < 2000; round++) {
+      const { links } = runDraw(state);
+      const receivers = state.participants.map((p) => decode(links[p.id]).receiver);
+      assert.equal(new Set(receivers).size, names.length);
+      state.participants.forEach((p, i) => assert.notEqual(receivers[i], p.name));
+    }
   });
 
   it('fails on validation errors or impossible exclusions', () => {

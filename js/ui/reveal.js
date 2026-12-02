@@ -31,6 +31,10 @@ export function startReveal(hash) {
   $('#reveal-card').hidden = false;
   $('#reveal-draw-name').textContent = `🎄 ${data.name || DEFAULT_DRAW_NAME}`;
   $('#reveal-greeting').textContent = `Olá ${data.giver} 👋`;
+  if (data.code) {
+    $('#reveal-code-value').textContent = data.code;
+    $('#reveal-code').hidden = false;
+  }
 
   renderDetails(data);
   bindButtons(data);

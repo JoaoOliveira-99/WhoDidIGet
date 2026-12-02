@@ -118,6 +118,10 @@
     <div class="card card-highlight">
       <h1 id="send-title" tabindex="-1">Sorteio feito! 🎉</h1>
       <p id="send-summary" class="summary"></p>
+      <p id="send-code" class="draw-code" hidden>
+        Código do sorteio: <strong id="send-code-value"></strong><br>
+        <span class="draw-code-hint">Cada pessoa vê este código ao abrir o link. Se alguém vir um código diferente, tem um link antigo.</span>
+      </p>
       <p class="no-margin">Envia a cada pessoa o seu <strong>link privado</strong>. Os pares não aparecem em lado nenhum: só quem abre o seu link descobre a quem vai oferecer. Por isso podes participar à vontade.</p>
       <div id="local-warning" class="alert-warning" hidden>
         ⚠️ Estás a usar a página localmente (no teu computador). Os links só funcionam para os outros quando a página estiver alojada online (por exemplo, GitHub Pages ou Netlify).
@@ -145,6 +149,7 @@
       <p id="reveal-draw-name" class="reveal-draw-name"></p>
       <h1 id="reveal-greeting"></h1>
       <p class="hint no-margin">Este link é só teu. Garante que ninguém está a espreitar! 👀</p>
+      <p id="reveal-code" class="draw-code" hidden>Código do sorteio: <strong id="reveal-code-value"></strong></p>
 
       <div id="gift" class="gift" aria-hidden="true">
         <div class="gift-lid"><span class="gift-bow"></span></div>

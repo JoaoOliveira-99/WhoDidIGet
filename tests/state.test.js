@@ -27,8 +27,9 @@ describe('sanitize', () => {
   });
 
   it('keeps complete links and sent flags', () => {
-    const state = sanitize({ participants: [{ id: 'a', name: 'A' }], links: { a: 'x' }, sent: { a: true, ghost: true } });
+    const state = sanitize({ participants: [{ id: 'a', name: 'A' }], links: { a: 'x' }, drawCode: 'K7Q3P', sent: { a: true, ghost: true } });
     assert.deepEqual(state.links, { a: 'x' });
+    assert.equal(state.drawCode, 'K7Q3P');
     assert.deepEqual(state.sent, { a: true });
   });
 });

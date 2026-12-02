@@ -27,6 +27,20 @@ export function randomInt(max) {
   return buffer[0] % max;
 }
 
+// No 0/O or 1/I/L, so the code is easy to read aloud and compare.
+const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+export const DRAW_CODE_LENGTH = 5;
+
+/**
+ * Short random code identifying one draw (e.g. "K7Q3P"). Every link from the same
+ * draw carries it, so links from different draws can be told apart.
+ */
+export function newDrawCode() {
+  let code = '';
+  for (let i = 0; i < DRAW_CODE_LENGTH; i++) code += CODE_ALPHABET[randomInt(CODE_ALPHABET.length)];
+  return code;
+}
+
 /** In-place Fisher–Yates shuffle with cryptographic randomness. Returns the same array. */
 export function shuffle(items) {
   for (let i = items.length - 1; i > 0; i--) {

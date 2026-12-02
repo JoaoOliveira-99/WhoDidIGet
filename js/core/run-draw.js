@@ -5,14 +5,14 @@
  * rendered or logged. Only the encoded links leave it.
  */
 
-import { MAX_ATTEMPTS, drawPairs } from './draw.js';
+import { MAX_ATTEMPTS, drawPairs, newDrawCode } from './draw.js';
 import { encode } from './link.js';
 import { drawName } from './messages.js';
 import { validateForDraw } from './validation.js';
 
 /**
  * @param {import('./state.js').State} state
- * @returns {{ok: true, links: Record<string, string>} | {ok: false, errors: string[]}}
+ * @returns {{ok: true, links: Record<string, string>, drawCode: string} | {ok: false, errors: string[]}}
  */
 export function runDraw(state) {
   const errors = validateForDraw(state.participants);
@@ -32,7 +32,9 @@ export function runDraw(state) {
 
   const nameById = new Map(state.participants.map((p) => [p.id, p.name]));
   const { draw } = state;
+  const drawCode = newDrawCode();
   const shared = {
+    code: drawCode,
     name: drawName(draw),
     budget: draw.budget.trim(),
     date: draw.date,
@@ -43,5 +45,5 @@ export function runDraw(state) {
   for (const giver of ids) {
     links[giver] = encode({ ...shared, giver: nameById.get(giver), receiver: nameById.get(pairs[giver]) });
   }
-  return { ok: true, links };
+  return { ok: true, links, drawCode };
 }

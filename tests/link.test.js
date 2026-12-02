@@ -4,6 +4,7 @@ import { describe, it } from 'node:test';
 import { baseUrl, buildLink, decode, encode, extractToken, isLocalLocation } from '../js/core/link.js';
 
 const sample = {
+  code: 'K7Q3P',
   name: 'Natal 2026',
   budget: '20€',
   date: '2026-12-24',
@@ -29,7 +30,12 @@ describe('encode / decode', () => {
     const raw = Buffer.from(encode(sample), 'base64url');
     const key = new TextEncoder().encode('WhoDidIGET·amigo-secreto·🎁');
     const json = new TextDecoder().decode(raw.map((byte, i) => byte ^ key[i % key.length]));
-    assert.deepEqual(Object.keys(JSON.parse(json)), ['sorteio', 'orcamento', 'data', 'mensagem', 'de', 'para']);
+    assert.deepEqual(Object.keys(JSON.parse(json)), ['codigo', 'sorteio', 'orcamento', 'data', 'mensagem', 'de', 'para']);
+  });
+
+  it('still decodes links created before the draw code existed', () => {
+    const { code, ...legacy } = sample;
+    assert.deepEqual(decode(encode(legacy)), { ...legacy, code: '' });
   });
 
   it('rejects broken, truncated or empty tokens', () => {

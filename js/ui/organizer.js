@@ -33,6 +33,7 @@ export function startOrganizer() {
     const result = runDraw(store.state);
     if (!result.ok) return result.errors;
     store.state.links = result.links;
+    store.state.drawCode = result.drawCode;
     store.state.sent = {};
     store.save();
     return null;
@@ -81,6 +82,7 @@ export function startOrganizer() {
     if (!confirmed) return;
 
     store.state.links = null;
+    store.state.drawCode = '';
     store.state.sent = {};
     store.save();
     goToSetup();

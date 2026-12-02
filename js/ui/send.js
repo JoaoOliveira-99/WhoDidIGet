@@ -21,6 +21,8 @@ export function createSendScreen(store, { onRedraw, onEdit }) {
   const ui = {
     title: $('#send-title'),
     summary: $('#send-summary'),
+    code: $('#send-code'),
+    codeValue: $('#send-code-value'),
     localWarning: $('#local-warning'),
     progressText: $('#progress-text'),
     progressBar: $('#progress-bar'),
@@ -147,7 +149,10 @@ export function createSendScreen(store, { onRedraw, onEdit }) {
   }
 
   function render() {
-    const { draw, participants, sent } = state();
+    const { draw, participants, sent, drawCode } = state();
+
+    ui.codeValue.textContent = drawCode;
+    ui.code.hidden = !drawCode;
 
     const summary = [drawName(draw)];
     if (draw.budget.trim()) summary.push(`Orçamento ${draw.budget.trim()}`);

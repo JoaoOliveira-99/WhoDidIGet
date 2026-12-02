@@ -12,6 +12,7 @@
  *   participants: Participant[],
  *   exclusions: Exclusion[],
  *   links: Record<string, string> | null,
+ *   drawCode: string,
  *   sent: Record<string, true>,
  * }} State
  */
@@ -23,6 +24,7 @@ export function initialState() {
     participants: [],
     exclusions: [],
     links: null, // { participantId: token } — only exists after the draw
+    drawCode: '', // short code shared by every link of the same draw
     sent: {}, // { participantId: true }
   };
 }
@@ -69,6 +71,7 @@ export function sanitize(data) {
   const { links } = data;
   if (isPlainObject(links) && state.participants.length > 0 && state.participants.every((p) => asString(links[p.id]))) {
     state.links = Object.fromEntries(state.participants.map((p) => [p.id, links[p.id]]));
+    state.drawCode = asString(data.drawCode);
     if (isPlainObject(data.sent)) {
       for (const p of state.participants) if (data.sent[p.id] === true) state.sent[p.id] = true;
     }
